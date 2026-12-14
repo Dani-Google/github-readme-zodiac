@@ -50,7 +50,8 @@ export function friendlyErrorMessage(err) {
 export function normalizeUsername(raw) {
   return String(raw ?? "")
     .trim()
-    .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
+    .replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "")
+    .split(/[?#]/, 1)[0]  
     .replace(/^@/, "")
     .replace(/\/+$/, "")
     .replace(/\.svg$/i, "");
