@@ -18,6 +18,13 @@ describe("normalizeUsername", () => {
     assert.equal(normalizeUsername("http://www.github.com/octocat/"), "octocat");
   });
 
+  it("strips scheme-less profile links and query strings", () => {
+    assert.equal(normalizeUsername("github.com/octocat"), "octocat");
+    assert.equal(normalizeUsername("www.github.com/octocat"), "octocat");
+    assert.equal(normalizeUsername("https://github.com/octocat?tab=repositories"), "octocat");
+    assert.equal(normalizeUsername("github.com/octocat/?tab=stars"), "octocat");
+  });
+
   it("strips a trailing .svg", () => {
     assert.equal(normalizeUsername("octocat.svg"), "octocat");
   });
